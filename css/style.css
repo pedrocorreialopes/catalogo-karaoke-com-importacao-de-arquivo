@@ -1,1 +1,31 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f3f8; color: #1d1b26; }
+header { background: #35196b; color: #fff; padding: 20px 16px; text-align: center; }
+header h1, header p { margin: 4px 0; }
+main { max-width: 1100px; margin: auto; padding: 16px; }
+input, select, button { font: inherit; padding: 9px 12px; border: 1px solid #bbb6cc; border-radius: 8px; background: #fff; color: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
+.principal, button[aria-pressed="true"], button[aria-current="page"] { background: #6b35d6; border-color: #6b35d6; color: #fff; }
+.principal { margin-top: 16px; }
+.controles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+#busca { flex: 1 1 260px; }
+#letras, .paginacao { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; justify-content: center; align-items: center; }
+#letras button { padding: 5px 9px; }
+.paginacao button { padding: 6px 11px; }
+.paginacao input { width: 90px; }
+.tabela-rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e6e3ef; vertical-align: top; }
+th { background: #ebe6f7; }
+th button { border: 0; background: none; padding: 0; font-weight: 700; }
+tbody tr:nth-child(even) { background: #faf9fd; }
+.col-codigo { font-weight: 700; color: #6b35d6; white-space: nowrap; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+#previa select { width: 100%; }
 
+@media (max-width: 600px) {
+  main { padding: 10px; }
+  th, td { padding: 7px 5px; font-size: .85rem; overflow-wrap: anywhere; }
+}

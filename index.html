@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de Músicas para Karaokê</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>🎤 Catálogo de Karaokê</h1>
+    <p id="total">Carregando…</p>
+  </header>
+
+  <main>
+    <section id="importar" hidden>
+      <h2>Importar a lista</h2>
+      <p>Selecione o PDF da lista de músicas. Ele é lido no seu próprio aparelho e não é enviado para nenhum servidor.</p>
+      <input type="file" id="arquivo" accept=".pdf,.json,application/pdf,application/json">
+      <p id="status" role="status"></p>
+
+      <div id="conferencia" hidden>
+        <h3>Confira as colunas</h3>
+        <p>Escolha o que cada coluna representa e veja se os exemplos estão corretos.</p>
+        <div class="tabela-rolagem"><table id="previa"></table></div>
+        <details>
+          <summary>As colunas saíram misturadas?</summary>
+          <p>Informe onde cada coluna se divide, em % da largura da página, separado por ponto e vírgula. Ex.: 35; 45; 75</p>
+          <input type="text" id="divisoes">
+          <button type="button" id="reanalisar">Reanalisar</button>
+        </details>
+        <button type="button" id="confirmar" class="principal">Criar catálogo</button>
+      </div>
+    </section>
+
+    <section id="catalogo" hidden>
+      <div class="controles">
+        <input type="search" id="busca" placeholder="Pesquisar artista, música, código ou letra…" aria-label="Pesquisar">
+        <label>Classificar por
+          <select id="ordem">
+            <option value="artista">Artista</option>
+            <option value="musica">Música</option>
+            <option value="codigo">Código</option>
+            <option value="letra">Letra</option>
+          </select>
+        </label>
+        <button type="button" id="direcao">A → Z</button>
+      </div>
+      <nav id="letras" aria-label="Filtrar pela letra inicial"></nav>
+      <p id="resumo" aria-live="polite"></p>
+      <nav class="paginacao" aria-label="Páginas"></nav>
+      <div class="tabela-rolagem">
+        <table id="lista">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <nav class="paginacao" aria-label="Páginas"></nav>
+      <p class="acoes">
+        <button type="button" id="baixar">Baixar catálogo (musicas.json)</button>
+        <button type="button" id="outro">Importar outro arquivo</button>
+      </p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/importar.js"></script>
+</body>
+</html>
